@@ -52,13 +52,13 @@ function addLoot() //Validates, then adds the loot to the array if it passes val
 
     if (Number.isNaN(userValue) || Number.isNaN(userQuantity))
     {
-        validationMessage.innerHTML = "Error. Please enter integers, and only those integers. ";
+        validationMessage.innerHTML = "Error. Please enter numbers, and only those numbers. ";
     }
-    else if ((userValue < 0) || (userQuantity < 0))
+    else if ((userValue <= 0) || (userQuantity <= 0))
     {
-        validationMessage.innerHTML = "Error. Please only enter positive integers. ";
+        validationMessage.innerHTML = "Error. Please only enter positive numbers. ";
     }
-    else if (nameInput.value === "")
+    else if (nameInput.value.trim() === "")
     {
         validationMessage.innerHTML = "Error. Please enter a name for the loot. ";
     }
@@ -219,19 +219,11 @@ function restoreState()
                     {
                         passedThisValidation = false;
                     }
-                    else if (!Number.isInteger(item.value))
-                    {
-                        passedThisValidation = false;
-                    }
                     else if (item.value < 0)
                     {
                         passedThisValidation = false;
                     }
                     else if (!Number.isFinite(item.quantity))
-                    {
-                        passedThisValidation = false;
-                    }
-                    else if (!Number.isInteger(item.quantity))
                     {
                         passedThisValidation = false;
                     }
@@ -364,15 +356,7 @@ function loadFromServer()
                                 {
                                     allLootItemsAreGood = false;
                                 }
-                                else if (!Number.isInteger(item.value))
-                                {
-                                    allLootItemsAreGood = false;
-                                }
                                 else if (!Number.isFinite(item.quantity))
-                                {
-                                    allLootItemsAreGood = false;
-                                }
-                                else if (!Number.isInteger(item.quantity))
                                 {
                                     allLootItemsAreGood = false;
                                 }
