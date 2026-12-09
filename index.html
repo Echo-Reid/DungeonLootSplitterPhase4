@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="author" content="Echo Reid">
+    <title>Dungeon Loot Splitter</title>
+    <link href="css/style.css" rel="stylesheet" type="text/css" />
+    <script src="javascript/lootStorer.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Dungeon Loot Splitter</h1>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Party Setup</h2>
+        <input type="number" min="1" step="1" id="partyInput" placeholder="Number of Party Members:">
+      </section>
+
+      <section class="panel">
+        <h2>Add Loot</h2>
+        <!--Two text entries-->
+        <div>
+          <input type="text" id="nameInput" placeholder="Loot Name:">
+          <input type="number" min="0" step="0.01" id="valueInput" placeholder="Loot Value:">
+          <input type="number" min="0" step="1" id="quantityInput" placeholder="Loot Quantity:">
+        </div>
+        <!--Submit button-->
+        <div>
+          <button id="submitButton">Add Loot</button>
+          <p id="validationMessage"> </p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Loot List</h2>
+
+        <div id="noLootMessage">No loot added.</div>
+
+        <div class="loot-table">
+            <div class="loot-header">Name</div>
+            <div class="loot-header">Value</div>
+            <div class="loot-header">Quantity</div>
+            <div class="loot-header">Remove</div>
+
+            <div id="lootRows"></div>
+        </div>
+
+        <div class="total-row">
+            Total Loot: $<span id="totalLoot">0.00</span>
+        </div>
+    </section>
+
+      <section class="panel">
+        <h2>Split Loot</h2>
+        <button id="splitButton">Split Loot</button>
+        <button id="resetButton">Reset Data</button>
+        <button id="syncButton">Sync Data</button>
+        <button id="loadButton">Load Data</button>
+        <p id="lootSplitValidationMessage"> </p>
+        <p id="finalSplitMessage"></p>
+      </section>
+
+      <section class="panel reflection">
+        <h2>Logic Explanation</h2>
+        <p>The loot array serves as the single sorce of truth because every display element and every calulation takes from the loot array directly, never from the user's input. </p>
+        <p>Quantity was added to the data to allow for scenarios where the party obtains more than one piece of the same loot. It was added by making a new attribute to the objects already being stored.</p>
+        <p>Update UI calculates totals within it's for loop, and then renders the screen afterwards</p>
+        <p>State control is used to determine if certain buttons have been pressed or if the array is empty, to appropiate display error messages or other UI messages relevant to the user only. </p>
+        <p>Conditional logical operators prevent invalid state by ensuring that all data provided is valid. </p>
+      </section>
+    </main>
+  </body>
+</html>
