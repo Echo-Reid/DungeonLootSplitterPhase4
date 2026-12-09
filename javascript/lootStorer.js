@@ -295,7 +295,12 @@ function syncToServer()
         },
         body: JSON.stringify(payload)
     })
-    .then(response => response.json())
+    .then(response => {
+        if (response.status !== 200 && response.status !== 304) {
+            throw new Error;
+        }
+        return response.json();
+    })
     .then(data => {
         if (data.status === "saved")
         {
@@ -315,7 +320,12 @@ function loadFromServer()
 {
 
     fetch("https://goldtop.hopto.org/load/echoReid")
-    .then(response => response.json()) //validated that data exists
+    .then(response => {
+        if (response.status !== 200 && response.status !== 304) {
+            throw new Error;
+        }
+        return response.json();
+    }) //validated that data exists
     .then(data => {
         if (data.studentId === "echoReid") //first verify we got the correct data
         {
@@ -384,7 +394,7 @@ function loadFromServer()
                                 saveState();
                                 updateUI();
 
-                                lootSplitValidationMessage.innerHTML = "";
+                                lootSplitValidationMessage.innerHTML = "Data successfully restored!";
                             }
                             else
                             {
